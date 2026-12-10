@@ -69,3 +69,6 @@ html.lang-fade main,
 html.lang-fade .footer {
   opacity: 0;
 }
+.section p {
+  font-size: 18px;
+}
