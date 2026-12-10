@@ -95,16 +95,31 @@ html.lang-fade .footer {
 }
 
 .section-title .eyebrow {
+  position: relative;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 3px;
   color: #555;
 }
+.section-title .eyebrow::after {
+  display: block;
+  content:"";
+  position: absolute;
+  width: 8px;
+  height: 26px;
+  background-color: var(--point);
+  left: -30px;
+  top: 0;
+}
 
 .section-title h2 {
   font-size: 48px;
+  margin: 17px 0 50px;
 }
-
+.section-title h2 span{
+  display: block;
+  
+}
 
 /* btn */
 .btn {
