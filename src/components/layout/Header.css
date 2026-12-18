@@ -109,6 +109,8 @@
     backdrop-filter: blur(5px);
 
 }
+.header.scrolled .gnb li a::before ,
+.header.scrolled .gnb li:hover a::before ,
 .header.scrolled .gnb li.active a::before {
 
     background-color: var(--point);
