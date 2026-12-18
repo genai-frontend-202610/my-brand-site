@@ -109,7 +109,11 @@
     color:#fff;
     border-radius: 50%;
     box-shadow:0 0 5px #00000025;
+    transition: transform .3s,opacity.3s;
+    transform: translateY(10px);
+    opacity: 0;
 }
 .top-btn.show{
+    transform: translateY(0px);
     opacity: 1;
 }
