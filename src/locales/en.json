@@ -100,7 +100,7 @@
         ]
     },
     "sustain": {
-        "title": "The right path over the easy one: our pursuit of a better future continues",
+        "title":[ "The right path over the easy one:"," our pursuit of a better future continues"],
         "items": [
             "Social Contribution",
             "Environment",
@@ -120,13 +120,13 @@
                 "name": "North America Plant 2",
                 "meta": "Overseas · 2026",
                 "title": "Faster, closer to our customers",
-                "desc": "Our second production base for the North American market. Local production cut lead times in half."
+                "desc": ["Our second production base for the North American market."," Local production cut lead times in half."]
             },
             {
                 "name": "Smart Factory Transition",
                 "meta": "Korea · 2025",
                 "title": "A factory run on data",
-                "desc": "Real-time monitoring on every line at Changwon Plant 1 cut the defect rate by 30%."
+                "desc": ["Real-time monitoring on every line at ","Changwon Plant 1 cut the defect rate by 30%."]
             }
         ]
     },
