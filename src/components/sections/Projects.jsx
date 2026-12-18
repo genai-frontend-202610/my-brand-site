@@ -8,10 +8,11 @@ const projectImage = [
   { img: '/images/project-1.jpg' },
   { img: '/images/news-1.png' }
 ]
+
 function ProjectRow({ item, reverse, buttonText }) {
   const [ref, inView] = useInView(0.3)
   const rowClass = ['row', reverse && 'reverse', inView && 'in-view'].filter(Boolean).join(' ')
-
+  const descList = Array.isArray(item.desc) ? item.desc : [item.desc]
   return (
     <div ref={ref} className={rowClass}>
       {/* 이미지 : 제자리에서 opacity만, 마지막(0.9초)에 */}
@@ -21,7 +22,14 @@ function ProjectRow({ item, reverse, buttonText }) {
       </div>
       <div className="desc">
         <h3 className="reveal">{item.title}</h3>
-        <p className="reveal" style={{ '--delay': '0.3s' }}>{item.desc}</p>
+        <div className="desc-wrap">
+
+          {descList.map((line, i) => (
+            <p key={i} className="reveal" style={{ '--delay': `${0.3 + i * 0.1}s` }}>
+              {line}
+            </p>
+          ))}
+        </div>
         {/* 버튼은 hover transition이 있어서 div로 감싸서 등장 */}
         <div className="reveal" style={{ '--delay': '0.6s' }}>
           <Button>{buttonText}</Button>
@@ -33,7 +41,7 @@ function ProjectRow({ item, reverse, buttonText }) {
 const Projects = () => {
   const { t } = useTranslation()
   const projects = t('projects.items', { returnObjects: true })
-  
+
   return (
     <section className='section gray projects' id='projects'>
       <div className="inner">
@@ -44,7 +52,7 @@ const Projects = () => {
           linkText={t('projects.link')}
           linkClass='sm'
         />
-      {projects.map((item, index) => (
+        {projects.map((item, index) => (
           <ProjectRow key={index} item={item} reverse={index % 2 === 1} buttonText={t('projects.button')} />
         ))}
       </div>
