@@ -243,15 +243,18 @@ html.lang-fade .footer {
 
 /* 가로로 늘어나기 : 왼쪽에서 0 → 원래 너비 */
 .reveal.grow {
-  opacity: 1;
-  transform: none;
-  clip-path: inset(0 100% 0 0);   /* 오른쪽을 100% 가려서 안 보이게 */
-  transition: clip-path 0.8s ease;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1s cubic-bezier(0.77, 0, 0.18, 1);
   transition-delay: var(--delay, 0s);
 }
 
 .in-view .reveal.grow {
-  clip-path: inset(0 0 0 0);      /* 다 보이게 */
+  clip-path: inset(0 0 0 0);
+}
+
+.in-view .reveal.grow {
+  clip-path: inset(0 0 0 0);
+  /* 다 보이게 */
 }
 
 
@@ -266,7 +269,28 @@ html.lang-fade .footer {
 .in-view .reveal.bar {
   transform: scaleX(1);
 }
-.in-view .reveal:nth-child(1) { --delay: 0s; }
-.in-view .reveal:nth-child(2) { --delay: 0.15s; }
-.in-view .reveal:nth-child(3) { --delay: 0.3s; }
-.in-view .reveal:nth-child(4) { --delay: 0.45s; }
+
+.in-view .reveal:nth-child(1) {
+  --delay: 0s;
+}
+
+.in-view .reveal:nth-child(2) {
+  --delay: 0.15s;
+}
+
+.in-view .reveal:nth-child(3) {
+  --delay: 0.3s;
+}
+
+.in-view .reveal:nth-child(4) {
+  --delay: 0.45s;
+}
+
+.photo img {
+  transform: scale(1.15);
+  transition: transform 1.4s ease;
+}
+
+.in-view .photo img {
+  transform: scale(1);
+}
