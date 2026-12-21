@@ -241,7 +241,32 @@ html.lang-fade .footer {
 
 /* 이미지 : 움직이지 않고 제자리에서 opacity만 */
 
-.in-view .reveal {
+/* 가로로 늘어나기 : 왼쪽에서 0 → 원래 너비 */
+.reveal.grow {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+  clip-path: inset(0 100% 0 0);   /* 오른쪽을 100% 가려서 안 보이게 */
+  transition: clip-path 0.8s ease;
+  transition-delay: var(--delay, 0s);
 }
+
+.in-view .reveal.grow {
+  clip-path: inset(0 0 0 0);      /* 다 보이게 */
+}
+
+
+.reveal.bar {
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.8s ease;
+  transition-delay: var(--delay, 0s);
+}
+
+.in-view .reveal.bar {
+  transform: scaleX(1);
+}
+.in-view .reveal:nth-child(1) { --delay: 0s; }
+.in-view .reveal:nth-child(2) { --delay: 0.15s; }
+.in-view .reveal:nth-child(3) { --delay: 0.3s; }
+.in-view .reveal:nth-child(4) { --delay: 0.45s; }

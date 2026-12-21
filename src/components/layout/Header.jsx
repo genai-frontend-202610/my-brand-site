@@ -125,7 +125,7 @@ const Header = () => {
         </div>
       </header>
 
-      <div className="m-menu">
+      <div className={isOpen? "m-menu open":"m-menu"}>
         <ul className="m-gnb">
           {menus.map((menu, index) => (
             <li key={menuIds[index]} style={{ '--i': index }}>
