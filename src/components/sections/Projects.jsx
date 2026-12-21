@@ -16,7 +16,7 @@ function ProjectRow({ item, reverse, buttonText }) {
   return (
     <div ref={ref} className={rowClass}>
       {/* 이미지 : 제자리에서 opacity만, 마지막(0.9초)에 */}
-      <div className="photo reveal grow" style={{ '--delay': '0.9s' }}>
+      <div className="photo reveal grow" style={{ '--delay': '0.3s' }}>
         <img src="/images/project-1.jpg" alt="" />
         <p>{item.name} <small>{item.meta}</small></p>
       </div>
