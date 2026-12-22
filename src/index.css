@@ -299,6 +299,9 @@ html.lang-fade .footer {
   .section{
     padding: 80px 0;
   }
+  .inner {
+    padding:0 30px ;
+  }
   .section-title{
     margin-bottom: 40px;
   }

@@ -149,7 +149,12 @@
 
     .header.scrolled .inner,
     .header .inner {
-        padding: 0 20px
+        padding: 0 20px;
+        height: 90px;
+    }
+    .header .inner:after{
+        left: 20px ;
+        width: calc(100% - 40px);    
     }
 }
 
